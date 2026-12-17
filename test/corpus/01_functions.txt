@@ -1,0 +1,138 @@
+===
+Simple main function
+===
+
+void main()
+{
+    println("Hello, Drift!");
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (println_statement
+        arguments: (argument_list
+          (primary_expression
+            (string_literal
+              (string_content))))))))
+
+===
+Function with parameters and return
+===
+
+i32 add(i32 a, i32 b)
+{
+    return a + b;
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter
+        type: (primitive_type)
+        name: (identifier))
+      (parameter
+        type: (primitive_type)
+        name: (identifier)))
+    body: (block
+      (return_statement
+        value: (binary_expression
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (identifier)))))))
+
+===
+Zero-parameter function and call
+===
+
+void greet()
+{
+    println("ready");
+}
+
+void main()
+{
+    greet();
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (println_statement
+        arguments: (argument_list
+          (primary_expression
+            (string_literal
+              (string_content)))))))
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (expression_statement
+        (call_expression
+          function: (identifier)
+          arguments: (argument_list))))))
+
+===
+Recursive function
+===
+
+i32 factorial(i32 n)
+{
+    if (n <= 1)
+    {
+        return 1;
+    }
+
+    return n * factorial(n - 1);
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter
+        type: (primitive_type)
+        name: (identifier)))
+    body: (block
+      (if_statement
+        condition: (parenthesized_expression
+          (binary_expression
+            (primary_expression
+              (identifier))
+            (primary_expression
+              (integer_literal))))
+        consequence: (block
+          (return_statement
+            value: (primary_expression
+              (integer_literal)))))
+      (return_statement
+        value: (binary_expression
+          (primary_expression
+            (identifier))
+          (call_expression
+            function: (identifier)
+            arguments: (argument_list
+              (binary_expression
+                (primary_expression
+                  (identifier))
+                (primary_expression
+                  (integer_literal))))))))))

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "drift",
+      "camelcase": "Drift",
+      "title": "Drift",
+      "scope": "source.drift",
+      "file-types": [
+        "drf"
+      ],
+      "injection-regex": "^drift$",
+      "highlights": "queries/drift/highlights.scm",
+      "class-name": "TreeSitterDrift"
+    }
+  ],
+  "metadata": {
+    "version": "0.3.0",
+    "license": "GPL-3.0",
+    "description": "Simple low level systems language",
+    "authors": [
+      {
+        "name": "Patient1012",
+        "url": ""
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/Patient1012/tree-sitter-drift",
+      "funding": ""
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "java": false,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": true
+  }
+}

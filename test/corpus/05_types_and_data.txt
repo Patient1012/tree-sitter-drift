@@ -1,0 +1,236 @@
+===
+Primitive types
+===
+
+void main()
+{
+    i8 a = 1;
+    i16 b = 2;
+    i32 c = 3;
+    i64 d = 4;
+    ui8 e = 5;
+    ui16 f = 6;
+    ui32 g = 7;
+    ui64 h = 8;
+    f16 i = 1.0;
+    f32 j = 2.0;
+    f64 k = 3.0;
+    uf16 l = 1.0;
+    uf32 m = 2.0;
+    uf64 n = 3.0;
+    bool o = true;
+    char p = 'x';
+    str q = "hi";
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (integer_literal)))
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (integer_literal)))
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (integer_literal)))
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (integer_literal)))
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (integer_literal)))
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (integer_literal)))
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (integer_literal)))
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (integer_literal)))
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (float_literal)))
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (float_literal)))
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (float_literal)))
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (float_literal)))
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (float_literal)))
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (float_literal)))
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (boolean_literal)))
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (char_literal (char_content))))
+      (variable_declaration type: (primitive_type) name: (identifier) value: (primary_expression (string_literal (string_content)))))))
+
+===
+Nullable and heap type markers
+===
+
+void main()
+{
+    i32? nameval = null;
+    i32! value = 10;
+    i32!? anotherValue = null;
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration
+        type: (primitive_type
+          (type_suffix))
+        name: (identifier)
+        value: (primary_expression
+          (null_literal)))
+      (variable_declaration
+        type: (primitive_type
+          (type_suffix))
+        name: (identifier)
+        value: (primary_expression
+          (integer_literal)))
+      (variable_declaration
+        type: (primitive_type
+          (type_suffix))
+        name: (identifier)
+        value: (primary_expression
+          (null_literal))))))
+
+===
+Fixed and dynamic array declarations (documented sketches)
+===
+
+void main()
+{
+    i32 prices[2,3];
+    str names[!];
+    i32 ages[!] = {5, 10, 20};
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        dimensions: (array_dimensions
+          (array_dimension
+            (primary_expression
+              (integer_literal)))
+          (array_dimension
+            (primary_expression
+              (integer_literal)))))
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        dimensions: (array_dimensions
+          (array_dimension)))
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        dimensions: (array_dimensions
+          (array_dimension))
+        value: (initializer_list
+          (primary_expression
+            (integer_literal))
+          (primary_expression
+            (integer_literal))
+          (primary_expression
+            (integer_literal)))))))
+
+===
+Struct definition and field access
+===
+
+struct Player : {
+    ui16 age;
+    str name;
+}
+
+void main()
+{
+    player.name = "Bob";
+}
+
+---
+
+(source_file
+  (struct_definition
+    name: (identifier)
+    (field_declaration
+      type: (primitive_type)
+      name: (identifier))
+    (field_declaration
+      type: (primitive_type)
+      name: (identifier)))
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (assignment_statement
+        left: (field_expression
+          object: (primary_expression
+            (identifier))
+          field: (identifier))
+        right: (primary_expression
+          (string_literal
+            (string_content)))))))
+
+===
+Enum definition
+===
+
+enum levels {
+    LOW,
+    MIDDLE,
+    HIGH
+};
+
+---
+
+(source_file
+  (enum_definition
+    name: (identifier)
+    (enum_member
+      name: (identifier))
+    (enum_member
+      name: (identifier))
+    (enum_member
+      name: (identifier))))
+
+===
+Hash map declaration (documented sketch)
+===
+
+void main()
+{
+    hash<str, i32> scores : {
+        "Bob": 32,
+        "Jim": 17
+    };
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration
+        type: (hash_type
+          key_type: (primitive_type)
+          value_type: (primitive_type))
+        name: (identifier)
+        initializer: (initializer
+          (initializer_list
+            (initializer_pair
+              key: (primary_expression
+                (string_literal
+                  (string_content)))
+              value: (primary_expression
+                (integer_literal)))
+            (initializer_pair
+              key: (primary_expression
+                (string_literal
+                  (string_content)))
+              value: (primary_expression
+                (integer_literal)))))))))

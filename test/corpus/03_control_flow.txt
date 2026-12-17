@@ -1,0 +1,212 @@
+===
+If statement
+===
+
+void main()
+{
+    if (score >= 50)
+    {
+        println("pass");
+    }
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (if_statement
+        condition: (parenthesized_expression
+          (binary_expression
+            (primary_expression
+              (identifier))
+            (primary_expression
+              (integer_literal))))
+        consequence: (block
+          (println_statement
+            arguments: (argument_list
+              (primary_expression
+                (string_literal
+                  (string_content))))))))))
+
+===
+If elif else chain
+===
+
+void main()
+{
+    if (score >= 90)
+    {
+        println("excellent");
+    }
+    elif (score >= 70)
+    {
+        println("good");
+    }
+    elif (score >= 50)
+    {
+        println("pass");
+    }
+    else
+    {
+        println("retry");
+    }
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (if_statement
+        condition: (parenthesized_expression
+          (binary_expression
+            (primary_expression
+              (identifier))
+            (primary_expression
+              (integer_literal))))
+        consequence: (block
+          (println_statement
+            arguments: (argument_list
+              (primary_expression
+                (string_literal
+                  (string_content))))))
+        (elif_clause
+          condition: (parenthesized_expression
+            (binary_expression
+              (primary_expression
+                (identifier))
+              (primary_expression
+                (integer_literal))))
+          consequence: (block
+            (println_statement
+              arguments: (argument_list
+                (primary_expression
+                  (string_literal
+                    (string_content)))))))
+        (elif_clause
+          condition: (parenthesized_expression
+            (binary_expression
+              (primary_expression
+                (identifier))
+              (primary_expression
+                (integer_literal))))
+          consequence: (block
+            (println_statement
+              arguments: (argument_list
+                (primary_expression
+                  (string_literal
+                    (string_content)))))))
+        (else_clause
+          body: (block
+            (println_statement
+              arguments: (argument_list
+                (primary_expression
+                  (string_literal
+                    (string_content)))))))))))
+
+===
+While loop
+===
+
+void main()
+{
+    var i32 count = 0;
+    while (count < 3)
+    {
+        println("%i", count);
+        count = count + 1;
+    }
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (primary_expression
+          (integer_literal)))
+      (while_statement
+        condition: (parenthesized_expression
+          (binary_expression
+            (primary_expression
+              (identifier))
+            (primary_expression
+              (integer_literal))))
+        body: (block
+          (println_statement
+            arguments: (argument_list
+              (primary_expression
+                (string_literal
+                  (string_content)))
+              (primary_expression
+                (identifier))))
+          (assignment_statement
+            left: (identifier)
+            right: (binary_expression
+              (primary_expression
+                (identifier))
+              (primary_expression
+                (integer_literal)))))))))
+
+===
+Nested if
+===
+
+void main()
+{
+    if (loggedIn)
+    {
+        if (isAdmin)
+        {
+            println("admin");
+        }
+        else
+        {
+            println("user");
+        }
+    }
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (if_statement
+        condition: (parenthesized_expression
+          (primary_expression
+            (identifier)))
+        consequence: (block
+          (if_statement
+            condition: (parenthesized_expression
+              (primary_expression
+                (identifier)))
+            consequence: (block
+              (println_statement
+                arguments: (argument_list
+                  (primary_expression
+                    (string_literal
+                      (string_content))))))
+            (else_clause
+              body: (block
+                (println_statement
+                  arguments: (argument_list
+                    (primary_expression
+                      (string_literal
+                        (string_content)))))))))))))

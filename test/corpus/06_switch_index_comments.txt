@@ -1,0 +1,158 @@
+===
+Switch statement (proposed syntax)
+===
+
+i32 classify(i32 value)
+{
+    switch (value)
+    {
+        1 -> return 10;
+        2, 3 -> return 20;
+        else -> return 0;
+    }
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter
+        type: (primitive_type)
+        name: (identifier)))
+    body: (block
+      (switch_statement
+        value: (parenthesized_expression
+          (primary_expression
+            (identifier)))
+        (switch_arm
+          pattern: (switch_pattern
+            (primary_expression
+              (integer_literal)))
+          body: (return_statement
+            value: (primary_expression
+              (integer_literal))))
+        (switch_arm
+          pattern: (switch_pattern
+            (primary_expression
+              (integer_literal))
+            (primary_expression
+              (integer_literal)))
+          body: (return_statement
+            value: (primary_expression
+              (integer_literal))))
+        (switch_arm
+          pattern: (switch_pattern)
+          body: (return_statement
+            value: (primary_expression
+              (integer_literal))))))))
+
+===
+Index expression and assignment
+===
+
+void main()
+{
+    arrayName[12] = 100;
+    i32 x = arrayName[0];
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (assignment_statement
+        left: (index_expression
+          object: (primary_expression
+            (identifier))
+          (primary_expression
+            (integer_literal)))
+        right: (primary_expression
+          (integer_literal)))
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (index_expression
+          object: (primary_expression
+            (identifier))
+          (primary_expression
+            (integer_literal)))))))
+
+===
+Comments and string escapes
+===
+
+void main()
+{
+    // line comment
+    println("line\n");
+    /* block comment */
+    char c = '\n';
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (comment
+        (line_comment))
+      (println_statement
+        arguments: (argument_list
+          (primary_expression
+            (string_literal
+              (string_content)
+              (escape_sequence)))))
+      (comment
+        (block_comment))
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (primary_expression
+          (char_literal
+            (escape_sequence)))))))
+
+===
+Boolean and null literals
+===
+
+void main()
+{
+    bool a = true;
+    bool b = false;
+    i32? c = null;
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (primary_expression
+          (boolean_literal)))
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (primary_expression
+          (boolean_literal)))
+      (variable_declaration
+        type: (primitive_type
+          (type_suffix))
+        name: (identifier)
+        value: (primary_expression
+          (null_literal))))))

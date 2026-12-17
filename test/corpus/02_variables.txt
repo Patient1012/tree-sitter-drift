@@ -1,0 +1,108 @@
+===
+Variable declarations
+===
+
+void main()
+{
+    var i32 score = 100;
+    i32 lives = 3;
+    const i32 limit = 100;
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (primary_expression
+          (integer_literal)))
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (primary_expression
+          (integer_literal)))
+      (constant_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (primary_expression
+          (integer_literal))))))
+
+===
+Typed variable forms
+===
+
+void main()
+{
+    var f64 ratio = 0.5;
+    var bool ready = false;
+    var str name = "Drift";
+    char letter = 'A';
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (primary_expression
+          (float_literal)))
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (primary_expression
+          (boolean_literal)))
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (primary_expression
+          (string_literal
+            (string_content))))
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (primary_expression
+          (char_literal
+            (char_content)))))))
+
+===
+Assignment statement
+===
+
+void main()
+{
+    i32 count = 0;
+    count = count + 1;
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (primary_expression
+          (integer_literal)))
+      (assignment_statement
+        left: (identifier)
+        right: (binary_expression
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (integer_literal)))))))

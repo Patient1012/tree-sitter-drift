@@ -1,0 +1,192 @@
+===
+Arithmetic precedence
+===
+
+void main()
+{
+    i32 a = 10 + 5 * 2;
+    i32 b = (10 + 5) * 2;
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (binary_expression
+          (primary_expression
+            (integer_literal))
+          (binary_expression
+            (primary_expression
+              (integer_literal))
+            (primary_expression
+              (integer_literal)))))
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (binary_expression
+          (primary_expression
+            (parenthesized_expression
+              (binary_expression
+                (primary_expression
+                  (integer_literal))
+                (primary_expression
+                  (integer_literal)))))
+          (primary_expression
+            (integer_literal)))))))
+
+===
+Comparison and equality
+===
+
+void main()
+{
+    bool passing = score >= 50;
+    bool different = a != b;
+    bool equal = a == b;
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (binary_expression
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (integer_literal))))
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (binary_expression
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (identifier))))
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (binary_expression
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (identifier)))))))
+
+===
+Unary operators
+===
+
+void main()
+{
+    i32 x = -value;
+    bool nope = !ready;
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (unary_expression
+          (primary_expression
+            (identifier))))
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (unary_expression
+          (primary_expression
+            (identifier)))))))
+
+===
+Call expression with arguments
+===
+
+void main()
+{
+    i32 result = add(2, 3);
+    println("%i", result);
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (call_expression
+          function: (identifier)
+          arguments: (argument_list
+            (primary_expression
+              (integer_literal))
+            (primary_expression
+              (integer_literal)))))
+      (println_statement
+        arguments: (argument_list
+          (primary_expression
+            (string_literal
+              (string_content)))
+          (primary_expression
+            (identifier)))))))
+
+===
+Nested expressions
+===
+
+void main()
+{
+    i32 x = (1 + 2) * (3 - 4) / 5;
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (binary_expression
+          (binary_expression
+            (primary_expression
+              (parenthesized_expression
+                (binary_expression
+                  (primary_expression
+                    (integer_literal))
+                  (primary_expression
+                    (integer_literal)))))
+            (primary_expression
+              (parenthesized_expression
+                (binary_expression
+                  (primary_expression
+                    (integer_literal))
+                  (primary_expression
+                    (integer_literal))))))
+          (primary_expression
+            (integer_literal)))))))

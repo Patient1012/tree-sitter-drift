@@ -1,0 +1,27 @@
+[package]
+authors = [ "Patient1012" ]
+autoexamples = false
+categories = [ "parser-implementations", "parsing", "text-editors" ]
+description = "Simple low level systems language"
+edition = "2024"
+keywords = [ "incremental", "parsing", "tree-sitter", "drift" ]
+license = "GPL-3.0"
+name = "tree-sitter-drift"
+readme = "README.md"
+repository = "github.com/Patient1012/Drift"
+version = "0.3.0"
+
+build = "bindings/rust/build.rs"
+include = [ "bindings/rust/*", "grammar.js", "queries/*", "src/*", "tree-sitter.json", "/LICENSE" ]
+
+[lib]
+path = "bindings/rust/lib.rs"
+
+[dependencies]
+tree-sitter-language = "0.1"
+
+[build-dependencies]
+cc = "1.2"
+
+[dev-dependencies]
+tree-sitter = "0.27.3"
