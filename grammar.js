@@ -147,6 +147,10 @@ export default grammar({
       $.if_statement,
       $.while_statement,
       $.switch_statement,
+      $.try_statement,
+      $.foreach_statement,
+      $.break_statement,
+      $.continue_statement,
       $.println_statement,
       $.block,
       $.assignment_statement,
@@ -291,6 +295,52 @@ export default grammar({
       sepBy1(',', $.expression),
       'else',
     ),
+
+    // Documented planned error-handling sketch (error-handling.md):
+    //   try(name = name + n;) {
+    //     catch return false;
+    //     else { return true; }
+    //   }
+    // Syntax is documented as a sketch; semantics are unspecified.
+    try_statement: $ => seq(
+      'try',
+      '(',
+      field('attempt', $._statement),
+      ')',
+      '{',
+      optional($.catch_clause),
+      optional($.try_else_clause),
+      '}',
+    ),
+
+    catch_clause: $ => seq(
+      'catch',
+      field('body', $.statement),
+    ),
+
+    try_else_clause: $ => seq(
+      'else',
+      field('body', $.statement),
+    ),
+
+    // Documented planned hash-map iteration sketch (hash-maps.md):
+    //   foreach (key, value in scores) { ... }
+    foreach_statement: $ => seq(
+      'foreach',
+      '(',
+      field('key', $.identifier),
+      ',',
+      field('value', $.identifier),
+      'in',
+      field('collection', $.expression),
+      ')',
+      field('body', $.block),
+    ),
+
+    // `break` and `continue` are planned/reserved (no concrete syntax documented).
+    // Minimal statement form is accepted for forward compatibility.
+    break_statement: $ => seq('break', ';'),
+    continue_statement: $ => seq('continue', ';'),
 
     // println is a statement keyword in the reference frontend.
     println_statement: $ => seq(

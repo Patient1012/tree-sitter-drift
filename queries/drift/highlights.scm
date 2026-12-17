@@ -13,6 +13,12 @@
   "else"
   "while"
   "switch"
+  "try"
+  "catch"
+  "foreach"
+  "in"
+  "break"
+  "continue"
   "struct"
   "enum"
 ] @keyword

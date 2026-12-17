@@ -145,7 +145,8 @@ Based on Drift-Docs:
 - **Types:** signed/unsigned integers (`i8`..`i64`, `ui8`..`ui64`), floats (`f16`..`f64`, `uf16`..`uf64`), `bool`, `char`, `str`, `str16` (documented/planned), `void`.
 - **Type markers (documented/planned):** nullable `?`, heap `!`, combined `!?` (e.g. `i32?`, `i32!`, `i32!?`).
 - **Functions:** `returnType name(type param, ...) { ... }`, calls, return statements, recursion.
-- **Control flow:** `if` / `elif` / `else` blocks, `while` loops, `switch` arms in the documented `value -> ...` sketch.
+- **Control flow:** `if` / `elif` / `else` blocks, `while` loops, `switch` arms in the documented `value -> ...` sketch, `foreach (key, value in collection)` (documented sketch), `break;` / `continue;` (planned/reserved; minimal form).
+- **Error handling (documented sketch):** `try(statement) { catch ...; else ... }` as shown in Drift-Docs.
 - **Expressions:** binary arithmetic/comparison/equality, unary `-` and `!`, parenthesized expressions, field access (`obj.field`), index access (`arr[i]`), calls.
 - **Statements:** assignment, expression statements, `println(...)` statement form.
 - **Data structures (documented/planned sketches):** struct definitions/field declarations, enum definitions, fixed/dynamic array dimension forms, hash map `hash<K, V>` type and brace initializers.
@@ -155,7 +156,8 @@ Based on Drift-Docs:
 The following are limitations or unresolved items from Drift-Docs (not invented by this grammar):
 
 - **No import/module syntax is defined** in Drift-Docs (`Planned`/unspecified). This grammar does not invent one.
-- **`for` / `do` / `break` / `continue`** are planned/reserved in docs but have no established syntax; they are not parsed as dedicated statements.
+- **`for` / `do`** are planned/reserved in docs but have no established syntax; they are not parsed as dedicated statements (the docs explicitly mark the draft `for` sketch as invalid). `break`/`continue` are accepted as minimal `;`-terminated statements.
+- **Try/catch/else** is parsed from the documented sketch in `error-handling.md`; its semantics are unspecified.
 - **`switch` syntax is conflicting** in docs (newer `->` arm sketch vs older C-style sketch). The grammar supports the newer documented `->` sketch.
 - **Arrays/heap/dynamic-array syntax is conflicting/unspecified** (e.g. `i32![20] name;` vs `i32 name[!]`). The grammar accepts the documented forms it can represent.
 - **Struct initialization/instantiation syntax is unspecified** in docs; only the documented declaration/field sketch is represented.

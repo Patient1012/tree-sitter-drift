@@ -1,0 +1,111 @@
+===
+Try catch else (documented sketch)
+===
+
+bool isInt() {
+  str name = "hello";
+  i32 n = 5;
+  try(name = name + n;) {
+    catch return false;
+    else {
+      return true;
+    }
+  }
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (primary_expression
+          (string_literal
+            (string_content))))
+      (variable_declaration
+        type: (primitive_type)
+        name: (identifier)
+        value: (primary_expression
+          (integer_literal)))
+      (try_statement
+        attempt: (assignment_statement
+          left: (identifier)
+          right: (binary_expression
+            (primary_expression
+              (identifier))
+            (primary_expression
+              (identifier))))
+        (catch_clause
+          body: (return_statement
+            value: (primary_expression
+              (boolean_literal))))
+        (try_else_clause
+          body: (block
+            (return_statement
+              value: (primary_expression
+                (boolean_literal)))))))))
+
+===
+Foreach over hash map (documented sketch)
+===
+
+void main() {
+    foreach (key, value in scores)
+    {
+        println("%s", key);
+    }
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (foreach_statement
+        key: (identifier)
+        value: (identifier)
+        collection: (primary_expression
+          (identifier))
+        body: (block
+          (println_statement
+            arguments: (argument_list
+              (primary_expression
+                (string_literal
+                  (string_content)))
+              (primary_expression
+                (identifier)))))))))
+
+===
+Break and continue statements (planned)
+===
+
+void main() {
+    while (true) {
+        break;
+        continue;
+    }
+}
+
+---
+
+(source_file
+  (function_definition
+    return_type: (primitive_type)
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (while_statement
+        condition: (parenthesized_expression
+          (primary_expression
+            (boolean_literal)))
+        body: (block
+          (break_statement)
+          (continue_statement))))))
